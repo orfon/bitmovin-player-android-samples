@@ -127,19 +127,7 @@ class MainActivity : AppCompatActivity() {
             AnalyticsPlayerConfig.Enabled(AnalyticsConfig(analyticsKey)),
         )
 
-        val USE_UI_WITH_ADDITIONAL_CONSOLE_LOGS = true
-
-        val viewConfig = if(USE_UI_WITH_ADDITIONAL_CONSOLE_LOGS) {
-            PlayerViewConfig(
-                uiConfig = UiConfig.WebUi(
-                    jsLocation = "https://orfondevtest02.orf.at/bmuiv4-switchui/js/bitmovinplayer-ui.js",
-                    cssLocation = "https://orfondevtest02.orf.at/bmuiv4-switchui/css/bitmovinplayer-ui.css"
-                )
-            )
-        }
-        else {
-            PlayerViewConfig()
-        }
+        val viewConfig = PlayerViewConfig()
 
         playerView = PlayerView(this, player, viewConfig).apply {
             layoutParams = LinearLayout.LayoutParams(
@@ -148,7 +136,7 @@ class MainActivity : AppCompatActivity() {
             )
         }
         playerView.keepScreenOn = true
-        player.load(SourceConfig.fromUrl("https://cdn.bitmovin.com/content/assets/sintel/sintel.mpd"))
+        player.load(SourceConfig.fromUrl("https://vod-ww.mdn.ors.at/cms-worldwide_nas/_definst_/nas/cms-worldwide/online/2026/03/20/2026-03-20_1212_in_02_80-Jahre-orange_____14316291__o__5367493346__s16057637.smil/manifest.mpd"))
 
         // Add PlayerView to the layout
         binding.root.addView(playerView, 0)
